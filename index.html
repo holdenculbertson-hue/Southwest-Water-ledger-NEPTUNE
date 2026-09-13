@@ -1,0 +1,855 @@
+<title>Southwest Water Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --surface: #EFEBE2;
+    --surface-raised: #F8F5EE;
+    --surface-sunken: #E4DFD2;
+    --ink: #1C2321;
+    --ink-secondary: #4B5450;
+    --ink-muted: #767F79;
+    --border: #D6CFBE;
+    --border-strong: #B9AE95;
+    --water: #1C6E8C;
+    --water-strong: #0F4C61;
+    --water-soft: #D6E8ED;
+    --drought: #C2703D;
+    --drought-strong: #93481F;
+    --drought-soft: #F0DFCB;
+    --neutral-mark: #A79E8C;
+    --danger: #A6402F;
+    --good: #4B8B63;
+    --cat-irrigation: #B5651D;
+    --cat-public: #1C6E8C;
+    --cat-industrial: #6B5B95;
+    --cat-thermo: #A0526D;
+    --shadow: 0 1px 2px rgba(28,35,33,0.06), 0 6px 20px -8px rgba(28,35,33,0.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --surface: #10171A;
+      --surface-raised: #182124;
+      --surface-sunken: #0B1113;
+      --ink: #E8ECE9;
+      --ink-secondary: #B7C0BB;
+      --ink-muted: #8A948E;
+      --border: #2A3336;
+      --border-strong: #3C4649;
+      --water: #55ABC9;
+      --water-strong: #8AD0E6;
+      --water-soft: #1C3540;
+      --drought: #DE9861;
+      --drought-strong: #F0B685;
+      --drought-soft: #3B2A1D;
+      --neutral-mark: #5D6663;
+      --danger: #E37567;
+      --good: #79C293;
+      --cat-irrigation: #D98C4A;
+      --cat-public: #55ABC9;
+      --cat-industrial: #9C8AD1;
+      --cat-thermo: #CC8AA3;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 12px 28px -10px rgba(0,0,0,0.55);
+    }
+  }
+  :root[data-theme="dark"]{
+    --surface: #10171A;
+    --surface-raised: #182124;
+    --surface-sunken: #0B1113;
+    --ink: #E8ECE9;
+    --ink-secondary: #B7C0BB;
+    --ink-muted: #8A948E;
+    --border: #2A3336;
+    --border-strong: #3C4649;
+    --water: #55ABC9;
+    --water-strong: #8AD0E6;
+    --water-soft: #1C3540;
+    --drought: #DE9861;
+    --drought-strong: #F0B685;
+    --drought-soft: #3B2A1D;
+    --neutral-mark: #5D6663;
+    --danger: #E37567;
+    --good: #79C293;
+    --cat-irrigation: #D98C4A;
+    --cat-public: #55ABC9;
+    --cat-industrial: #9C8AD1;
+    --cat-thermo: #CC8AA3;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 12px 28px -10px rgba(0,0,0,0.55);
+  }
+
+  *{box-sizing:border-box;}
+  html{color-scheme:light dark;}
+  body{
+    margin:0;
+    background:var(--surface);
+    color:var(--ink);
+    font-family:"Public Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size:15.5px;
+    line-height:1.55;
+  }
+  ::selection{ background:var(--water); color:var(--surface-raised); }
+  a{ color:var(--water-strong); }
+  .mono{ font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-variant-numeric:tabular-nums; }
+  h1,h2,h3{ font-family:"Fraunces", Georgia, serif; font-weight:600; text-wrap:balance; margin:0; color:var(--ink); }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 28px; }
+
+  /* ---------- header ---------- */
+  header.site{
+    padding:56px 0 40px;
+    border-bottom:1px solid var(--border);
+    background:
+      radial-gradient(ellipse 900px 260px at 12% -10%, var(--water-soft) 0%, transparent 60%),
+      var(--surface);
+  }
+  .eyebrow{
+    font-family:"JetBrains Mono", monospace;
+    font-size:12px;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--water-strong);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--water-strong); display:inline-block; }
+  header.site h1{ font-size:clamp(32px,4.4vw,52px); line-height:1.05; max-width:15ch; }
+  header.site p.lede{
+    margin:18px 0 0;
+    max-width:56ch;
+    font-size:17px;
+    color:var(--ink-secondary);
+  }
+  .stat-strip{
+    margin-top:36px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .stat-tile{
+    background:var(--surface-raised);
+    padding:16px 18px;
+  }
+  .stat-tile .num{
+    font-family:"JetBrains Mono", monospace;
+    font-size:26px;
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+    color:var(--ink);
+  }
+  .stat-tile .num.water{ color:var(--water-strong); }
+  .stat-tile .num.drought{ color:var(--drought-strong); }
+  .stat-tile .label{ margin-top:4px; font-size:12.5px; color:var(--ink-muted); }
+
+  /* ---------- nav ---------- */
+  nav.section-nav{
+    position:sticky; top:0; z-index:20;
+    background:color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  nav.section-nav .wrap{ display:flex; gap:4px; padding:0 28px; overflow-x:auto; }
+  nav.section-nav a{
+    text-decoration:none;
+    color:var(--ink-secondary);
+    font-size:13.5px;
+    font-weight:600;
+    padding:14px 14px;
+    white-space:nowrap;
+    border-bottom:2px solid transparent;
+  }
+  nav.section-nav a:hover{ color:var(--ink); border-bottom-color:var(--border-strong); }
+
+  /* ---------- sections ---------- */
+  section{ padding:64px 0; border-bottom:1px solid var(--border); }
+  section:last-of-type{ border-bottom:none; }
+  .section-head{ max-width:64ch; margin-bottom:32px; }
+  .section-head .kicker{
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--drought-strong); margin-bottom:10px; display:block;
+  }
+  .section-head h2{ font-size:clamp(24px,2.8vw,32px); }
+  .section-head p{ margin:12px 0 0; color:var(--ink-secondary); font-size:15.5px; }
+
+  .card{
+    background:var(--surface-raised);
+    border:1px solid var(--border);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+  }
+
+  /* ---------- water use ---------- */
+  .use-grid{ display:grid; grid-template-columns:1.4fr 1fr; gap:24px; align-items:start; }
+  @media (max-width:840px){ .use-grid{ grid-template-columns:1fr; } }
+  .chart-card{ padding:24px 24px 12px; }
+  .chart-card .chart-title{ font-size:13px; font-weight:700; color:var(--ink-secondary); margin-bottom:14px; }
+  .chart-box{ position:relative; height:340px; }
+  .callout-list{ display:flex; flex-direction:column; gap:14px; }
+  .callout{ padding:18px 20px; }
+  .callout .k{ font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); font-weight:700; margin-bottom:6px; }
+  .callout .v{ font-size:15px; color:var(--ink-secondary); }
+  .callout .v b{ color:var(--ink); }
+
+  details.data-table{ margin-top:14px; }
+  details.data-table summary{
+    cursor:pointer; font-size:13px; color:var(--water-strong); font-weight:600;
+    padding:8px 0 14px;
+  }
+  table.plain{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  table.plain th, table.plain td{
+    text-align:right; padding:7px 10px; border-bottom:1px solid var(--border);
+    font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums;
+  }
+  table.plain th:first-child, table.plain td:first-child{ text-align:left; font-family:"Public Sans",sans-serif; }
+  table.plain thead th{ color:var(--ink-muted); font-weight:600; font-size:11.5px; text-transform:uppercase; letter-spacing:.03em; }
+  .table-scroll{ overflow-x:auto; }
+
+  /* ---------- rainfall outlook ---------- */
+  .city-picker{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+  .city-pill{
+    font-family:"JetBrains Mono",monospace; font-size:12.5px; font-weight:500;
+    padding:8px 14px; border-radius:100px; border:1px solid var(--border-strong);
+    background:var(--surface-raised); color:var(--ink-secondary); cursor:pointer;
+  }
+  .city-pill:hover{ border-color:var(--water); color:var(--ink); }
+  .city-pill.active{ background:var(--water-strong); border-color:var(--water-strong); color:var(--surface-raised); }
+  .rain-grid{ display:grid; grid-template-columns:1fr 260px; gap:24px; }
+  @media (max-width:840px){ .rain-grid{ grid-template-columns:1fr; } }
+  .rain-stats{ display:flex; flex-direction:column; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .rain-stats .cell{ background:var(--surface-raised); padding:16px 18px; }
+  .rain-stats .cell .num{ font-family:"JetBrains Mono",monospace; font-size:22px; font-weight:600; }
+  .rain-stats .cell .label{ font-size:12px; color:var(--ink-muted); margin-top:3px; }
+  .disclaimer{
+    font-size:12.5px; color:var(--ink-muted); border-left:2px solid var(--drought);
+    padding:2px 0 2px 12px; margin-top:16px; max-width:60ch;
+  }
+
+  /* ---------- map + slider ---------- */
+  .map-shell{ display:grid; grid-template-columns:1fr 300px; gap:0; border-radius:14px; overflow:hidden; border:1px solid var(--border); box-shadow:var(--shadow); }
+  @media (max-width:900px){ .map-shell{ grid-template-columns:1fr; } }
+  .map-pane{ background:var(--surface-raised); padding:20px 20px 8px; }
+  .map-pane svg{ width:100%; height:auto; display:block; }
+  .state-shape{ fill:var(--surface-sunken); stroke:var(--border-strong); stroke-width:1.1; }
+  .city-ring{ fill:none; stroke:var(--ink-muted); stroke-width:1.3; stroke-dasharray:3 3; }
+  .city-fill{ transition: r .35s ease, fill .35s ease; cursor:pointer; }
+  .ratio-verydry{ fill:var(--drought-strong); }
+  .ratio-dry{ fill:var(--drought); }
+  .ratio-neutral{ fill:var(--neutral-mark); }
+  .ratio-wet{ fill:var(--water); }
+  .ratio-verywet{ fill:var(--water-strong); }
+  .city-label{ font-family:"JetBrains Mono",monospace; font-size:9.5px; fill:var(--ink-secondary); pointer-events:none; }
+  .map-legend{ display:flex; flex-wrap:wrap; gap:14px 18px; padding:14px 6px 18px; font-size:11.5px; color:var(--ink-muted); align-items:center; }
+  .map-legend .lg-item{ display:flex; align-items:center; gap:6px; }
+  .swatch{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+  .ring-demo{ width:14px; height:14px; border-radius:50%; border:1.3px dashed var(--ink-muted); display:inline-block; }
+
+  .side-panel{ background:var(--surface); padding:20px; display:flex; flex-direction:column; gap:12px; border-left:1px solid var(--border); }
+  @media (max-width:900px){ .side-panel{ border-left:none; border-top:1px solid var(--border); } }
+  .side-panel .panel-title{ font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); font-weight:700; }
+  .decade-readout{ font-family:"JetBrains Mono",monospace; font-size:30px; font-weight:600; color:var(--ink); }
+  .decade-readout .tag{ font-size:12px; vertical-align:middle; margin-left:8px; padding:3px 8px; border-radius:100px; background:var(--drought-soft); color:var(--drought-strong); font-family:"Public Sans",sans-serif; font-weight:700; }
+  .decade-readout .tag.hist{ background:var(--water-soft); color:var(--water-strong); }
+  .city-rows{ display:flex; flex-direction:column; gap:0; margin-top:4px; max-height:340px; overflow-y:auto; }
+  .city-row{ display:flex; align-items:center; gap:9px; padding:9px 0; border-bottom:1px solid var(--border); font-size:13px; }
+  .city-row:last-child{ border-bottom:none; }
+  .city-row .dot{ width:9px; height:9px; border-radius:50%; flex:none; }
+  .city-row .name{ flex:1; color:var(--ink-secondary); }
+  .city-row .val{ font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; color:var(--ink); }
+  .city-row .delta{ font-family:"JetBrains Mono",monospace; font-size:11.5px; width:52px; text-align:right; }
+  .delta.neg{ color:var(--drought-strong); }
+  .delta.pos{ color:var(--water-strong); }
+  .delta.zero{ color:var(--ink-muted); }
+
+  /* ---------- slider ---------- */
+  .slider-wrap{ padding:6px 34px 26px; background:var(--surface-raised); }
+  .decade-slider{ position:relative; height:64px; user-select:none; }
+  .slider-track{ position:absolute; top:28px; left:0; right:0; height:4px; background:var(--border-strong); border-radius:4px; }
+  .slider-fill{ position:absolute; top:0; left:0; height:100%; background:var(--water); border-radius:4px; }
+  .tick{
+    position:absolute; top:22px; width:16px; height:16px; margin-left:-8px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .tick::before{ content:""; width:2px; height:14px; background:var(--border-strong); border-radius:2px; }
+  .tick.on::before{ background:var(--water); }
+  .tick-label{
+    position:absolute; top:44px; transform:translateX(-50%);
+    font-family:"JetBrains Mono",monospace; font-size:10.5px; color:var(--ink-muted); white-space:nowrap;
+  }
+  .tick-label.predicted{ color:var(--drought-strong); font-weight:600; }
+  .slider-handle{
+    position:absolute; top:14px; width:24px; height:24px; margin-left:-12px;
+    border-radius:50%; background:var(--water-strong); border:3px solid var(--surface-raised);
+    box-shadow:0 2px 6px rgba(0,0,0,.25); cursor:grab; touch-action:none;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .slider-handle:active{ cursor:grabbing; }
+  .slider-handle:focus-visible{ outline:2px solid var(--water); outline-offset:3px; }
+  .slider-handle svg{ width:12px; height:12px; }
+
+  /* ---------- footer ---------- */
+  footer{ padding:40px 0 60px; }
+  footer p{ color:var(--ink-muted); font-size:13px; max-width:70ch; }
+  footer .sources{ margin-top:10px; font-size:12.5px; color:var(--ink-muted); }
+  footer .sources a{ color:var(--ink-muted); }
+
+  @media (prefers-reduced-motion: reduce){
+    .city-fill{ transition:none; }
+  }
+</style>
+
+<header class="site">
+  <div class="wrap">
+    <span class="eyebrow">Regional water &amp; climate ledger</span>
+    <h1>Tracking water in a drying Southwest</h1>
+    <p class="lede">Withdrawals, rainfall history, and a decade-by-decade look at how precipitation across Arizona, California, Nevada, New Mexico, Utah, and Colorado has drifted since 1950 &mdash; with an illustrative outlook for the next ten years.</p>
+    <div class="stat-strip">
+      <div class="stat-tile"><div class="num water">~65 <span style="font-size:15px;">Bgal/d</span></div><div class="label">Combined freshwater withdrawal, six-state region</div></div>
+      <div class="stat-tile"><div class="num drought">&minus;16%</div><div class="label">Avg. rainfall vs. 1950s baseline, 2020s decade</div></div>
+      <div class="stat-tile"><div class="num drought">&minus;21%</div><div class="label">Projected vs. 1950s baseline, 2030s (illustrative)</div></div>
+      <div class="stat-tile"><div class="num">8</div><div class="label">Cities tracked across 6 states</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="section-nav">
+  <div class="wrap">
+    <a href="#water-use">Water use</a>
+    <a href="#rainfall-outlook">Rainfall outlook</a>
+    <a href="#then-and-now">Then &amp; now map</a>
+    <a href="#methodology">Methodology</a>
+  </div>
+</nav>
+
+<section id="water-use">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">01 &middot; Water use</span>
+      <h2>Where the region's water goes</h2>
+      <p>Freshwater withdrawals by state and sector. Irrigation dominates every state in this footprint &mdash; California alone accounts for well over half of the region's total draw, almost entirely for agriculture.</p>
+    </div>
+    <div class="use-grid">
+      <div class="card chart-card">
+        <div class="chart-title">FRESHWATER WITHDRAWALS BY STATE &amp; SECTOR &middot; BILLION GALLONS / DAY</div>
+        <div class="chart-box"><canvas id="useChart"></canvas></div>
+        <details class="data-table">
+          <summary>View data as table</summary>
+          <div class="table-scroll">
+            <table class="plain" id="useTable"></table>
+          </div>
+        </details>
+      </div>
+      <div class="callout-list">
+        <div class="card callout">
+          <div class="k">Largest draw</div>
+          <div class="v"><b>California</b> withdraws roughly <b>37&ndash;38 Bgal/d</b>, about <b>76%</b> of it for irrigating the Central Valley and Imperial Valley.</div>
+        </div>
+        <div class="card callout">
+          <div class="k">Smallest footprint</div>
+          <div class="v"><b>Nevada</b> draws the least of the six states, around <b>2 Bgal/d</b> &mdash; a function of its small irrigated acreage relative to its neighbors.</div>
+        </div>
+        <div class="card callout">
+          <div class="k">Shared source</div>
+          <div class="v">Arizona, Nevada, California, and parts of Colorado, New Mexico, and Utah all draw from the same stressed system: the <b>Colorado River Basin</b>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rainfall-outlook">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">02 &middot; Rainfall outlook</span>
+      <h2>Ten-year rainfall outlook, by city</h2>
+      <p>Each line traces average annual precipitation by decade, then extends one decade forward. The projection simply continues the region's documented aridification trend &mdash; it is an illustrative extrapolation, not a meteorological forecast.</p>
+    </div>
+    <div class="city-picker" id="cityPicker"></div>
+    <div class="rain-grid">
+      <div class="card chart-card">
+        <div class="chart-title" id="rainChartTitle">ANNUAL PRECIPITATION BY DECADE &middot; INCHES</div>
+        <div class="chart-box"><canvas id="rainChart"></canvas></div>
+        <details class="data-table">
+          <summary>View data as table</summary>
+          <div class="table-scroll"><table class="plain" id="rainTable"></table></div>
+        </details>
+      </div>
+      <div>
+        <div class="rain-stats" id="rainStats"></div>
+        <p class="disclaimer">Projection method: each city's 1950&ndash;2020 decade averages are fit to a gentle continuation of its own trend, then nudged toward the basin-wide megadrought signal documented since 2000. Shaded range = &plusmn;8% illustrative uncertainty.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="then-and-now">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">03 &middot; Then &amp; now</span>
+      <h2>Drag the decade to compare against 1950</h2>
+      <p>The dashed ring around each city is fixed to its 1950s average. Drag the handle and the filled circle resizes and recolors to show that decade's rainfall &mdash; ochre where it fell short of 1950, blue where it exceeded it.</p>
+    </div>
+    <div class="map-shell">
+      <div class="map-pane">
+        <svg id="swMap" viewBox="0 0 760 520" role="img" aria-labelledby="mapTitle"></svg>
+        <div class="map-legend">
+          <span class="lg-item"><span class="ring-demo"></span> 1950s baseline</span>
+          <span class="lg-item"><span class="swatch" style="background:var(--drought-strong)"></span> much drier</span>
+          <span class="lg-item"><span class="swatch" style="background:var(--drought)"></span> drier</span>
+          <span class="lg-item"><span class="swatch" style="background:var(--neutral-mark)"></span> about the same</span>
+          <span class="lg-item"><span class="swatch" style="background:var(--water)"></span> wetter</span>
+          <span class="lg-item"><span class="swatch" style="background:var(--water-strong)"></span> much wetter</span>
+        </div>
+        <div class="slider-wrap">
+          <div class="decade-slider" id="decadeSlider">
+            <div class="slider-track" id="sliderTrack">
+              <div class="slider-fill" id="sliderFill"></div>
+              <div id="ticksLayer"></div>
+              <div class="slider-handle" id="sliderHandle" role="slider" tabindex="0"
+                   aria-label="Decade selector" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--surface-raised)">
+                  <path d="M8 6v12M16 6v12" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details class="data-table">
+          <summary>View data as table</summary>
+          <div class="table-scroll"><table class="plain" id="mapTable"></table></div>
+        </details>
+      </div>
+      <div class="side-panel">
+        <div class="panel-title">Selected decade</div>
+        <div class="decade-readout" id="decadeReadout">1950s <span class="tag hist" id="decadeTag">observed</span></div>
+        <div class="panel-title" style="margin-top:6px;">vs. 1950s baseline, by city</div>
+        <div class="city-rows" id="cityRows"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="methodology">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">04 &middot; Methodology &amp; caveats</span>
+      <h2>How this was built</h2>
+    </div>
+    <div class="card" style="padding:22px 26px;">
+      <p style="margin:0 0 12px; color:var(--ink-secondary); font-size:14.5px;">Water-withdrawal figures are approximate, order-of-magnitude estimates in the pattern of USGS national water-use survey reporting (irrigation, public supply, industrial, and thermoelectric categories); they are illustrative, not a live pull from USGS's database. Precipitation normals for the 2020s decade are anchored to widely published NOAA climate-normal figures for each city; the 1950s&ndash;2010s decade values and the 2030s projection are a synthetic model built to reflect the real, well-documented decline in Southwest precipitation since roughly 2000 (the "megacrought" period), not station-by-station historical records.</p>
+      <p style="margin:0; color:var(--ink-secondary); font-size:14.5px;">Treat every number on this page as <b>approximate and illustrative</b>. For authoritative data, see NOAA's Climate Normals and the USGS National Water-Use Science Project linked below.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Built as an illustrative regional dashboard. Not for operational water-management or climate-forecasting use.</p>
+    <div class="sources">
+      Reference sources &middot;
+      <a href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals" target="_blank" rel="noopener">NOAA U.S. Climate Normals</a> &middot;
+      <a href="https://www.usgs.gov/mission-areas/water-resources/science/water-use-united-states" target="_blank" rel="noopener">USGS Water Use in the United States</a> &middot;
+      <a href="https://www.usbr.gov/lc/region/programs/crbstudy.html" target="_blank" rel="noopener">Colorado River Basin studies</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ================= DATA ================= */
+  var DECADES = ["1950","1960","1970","1980","1990","2000","2010","2020","2030"];
+  var DECADE_LABELS = ["1950s","1960s","1970s","1980s","1990s","2000s","2010s","2020s","2030s"];
+  var PRED_INDEX = 8;
+
+  var CITIES = [
+    { id:"phx", name:"Phoenix", state:"AZ", lon:-112.07, lat:33.45,
+      v:[10.00,10.20,10.00,10.50,9.80,9.00,8.50,8.00,7.50] },
+    { id:"tus", name:"Tucson", state:"AZ", lon:-110.93, lat:32.22,
+      v:[14.50,14.79,14.50,15.23,14.21,13.05,12.33,11.60,10.88] },
+    { id:"lv", name:"Las Vegas", state:"NV", lon:-115.14, lat:36.17,
+      v:[5.25,5.36,5.25,5.51,5.15,4.73,4.46,4.20,3.94] },
+    { id:"abq", name:"Albuquerque", state:"NM", lon:-106.65, lat:35.08,
+      v:[11.88,12.11,11.88,12.47,11.64,10.69,10.09,9.50,8.91] },
+    { id:"la", name:"Los Angeles", state:"CA", lon:-118.24, lat:34.05,
+      v:[15.83,15.99,15.83,16.23,15.67,15.04,14.64,14.25,13.85] },
+    { id:"sd", name:"San Diego", state:"CA", lon:-117.16, lat:32.72,
+      v:[11.44,11.56,11.44,11.73,11.33,10.87,10.59,10.30,10.01] },
+    { id:"slc", name:"Salt Lake City", state:"UT", lon:-111.89, lat:40.76,
+      v:[19.64,19.96,19.64,20.43,19.33,18.07,17.29,16.50,15.71] },
+    { id:"den", name:"Denver", state:"CO", lon:-104.99, lat:39.74,
+      v:[18.81,19.11,18.81,19.56,18.51,17.31,16.55,15.80,15.05] }
+  ];
+
+  var STATE_SHAPES = {
+    CA: [[-124.4,42.0],[-123.8,40.3],[-123.9,39.0],[-122.5,37.8],[-121.9,36.6],[-120.6,35.2],[-119.7,34.4],[-118.3,33.8],[-117.6,33.0],[-117.1,32.6],[-114.7,32.72],[-114.6,33.4],[-114.6,34.3],[-114.6,35.0],[-120.0,39.0],[-120.0,42.0]],
+    NV: [[-120.0,42.0],[-114.04,42.0],[-114.04,37.0],[-114.04,36.0],[-114.6,35.0],[-118.0,38.2],[-120.0,39.0]],
+    AZ: [[-114.04,37.0],[-109.05,37.0],[-109.05,31.33],[-114.72,32.72],[-114.6,33.4],[-114.6,34.3],[-114.6,35.0],[-114.04,36.0]],
+    UT: [[-114.04,42.0],[-111.05,42.0],[-111.05,41.0],[-109.05,41.0],[-109.05,37.0],[-114.04,37.0]],
+    CO: [[-109.05,41.0],[-102.05,41.0],[-102.05,37.0],[-109.05,37.0]],
+    NM: [[-109.05,37.0],[-103.0,37.0],[-103.0,31.33],[-109.05,31.33]]
+  };
+
+  var WATER_USE = {
+    CA:{irrigation:29.0, public:6.3, industrial:1.4, thermo:0.6},
+    AZ:{irrigation:5.3, public:1.1, industrial:0.2, thermo:0.3},
+    NV:{irrigation:1.4, public:0.5, industrial:0.05, thermo:0.05},
+    NM:{irrigation:2.9, public:0.3, industrial:0.1, thermo:0.1},
+    UT:{irrigation:3.3, public:0.5, industrial:0.1, thermo:0.1},
+    CO:{irrigation:10.0, public:0.9, industrial:0.2, thermo:0.4}
+  };
+  var STATE_ORDER = ["CA","CO","AZ","UT","NM","NV"];
+  var STATE_NAMES = {CA:"California",CO:"Colorado",AZ:"Arizona",UT:"Utah",NM:"New Mexico",NV:"Nevada"};
+
+  /* ================= THEME-AWARE CHART COLORS ================= */
+  function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function chartTextColor(){ return cssVar('--ink-secondary'); }
+  function chartGridColor(){ return cssVar('--border'); }
+
+  Chart.defaults.font.family = "'Public Sans', sans-serif";
+  Chart.defaults.font.size = 12.5;
+
+  /* ================= WATER USE CHART ================= */
+  var useCtx = document.getElementById('useChart').getContext('2d');
+  var useLabels = STATE_ORDER.map(function(s){ return STATE_NAMES[s]; });
+  var sectorDefs = [
+    {key:'irrigation', label:'Irrigation', color:cssVar('--cat-irrigation')},
+    {key:'public', label:'Public supply', color:cssVar('--cat-public')},
+    {key:'industrial', label:'Industrial & mining', color:cssVar('--cat-industrial')},
+    {key:'thermo', label:'Thermoelectric', color:cssVar('--cat-thermo')}
+  ];
+  var useChart = new Chart(useCtx, {
+    type:'bar',
+    data:{
+      labels: useLabels,
+      datasets: sectorDefs.map(function(sd){
+        return {
+          label: sd.label,
+          data: STATE_ORDER.map(function(s){ return WATER_USE[s][sd.key]; }),
+          backgroundColor: sd.color,
+          borderRadius: 3,
+          borderSkipped: false
+        };
+      })
+    },
+    options:{
+      indexAxis:'y',
+      responsive:true, maintainAspectRatio:false,
+      scales:{
+        x:{ stacked:true, title:{display:true,text:'Billion gallons / day', color:chartTextColor()}, ticks:{color:chartTextColor()}, grid:{color:chartGridColor()} },
+        y:{ stacked:true, ticks:{color:chartTextColor()}, grid:{display:false} }
+      },
+      plugins:{
+        legend:{ position:'bottom', labels:{ color:chartTextColor(), boxWidth:10, boxHeight:10, usePointStyle:true, pointStyle:'circle' } },
+        tooltip:{ callbacks:{ label:function(ctx){ return ctx.dataset.label+': '+ctx.parsed.x.toFixed(2)+' Bgal/d'; } } }
+      }
+    }
+  });
+
+  (function buildUseTable(){
+    var t = document.getElementById('useTable');
+    var thead = '<thead><tr><th>State</th>'+sectorDefs.map(function(sd){return '<th>'+sd.label+'</th>';}).join('')+'<th>Total</th></tr></thead>';
+    var rows = STATE_ORDER.map(function(s){
+      var total = sectorDefs.reduce(function(a,sd){ return a+WATER_USE[s][sd.key]; },0);
+      return '<tr><td>'+STATE_NAMES[s]+'</td>'+sectorDefs.map(function(sd){return '<td>'+WATER_USE[s][sd.key].toFixed(2)+'</td>';}).join('')+'<td>'+total.toFixed(2)+'</td></tr>';
+    }).join('');
+    t.innerHTML = thead+'<tbody>'+rows+'</tbody>';
+  })();
+
+  /* ================= RAINFALL CHART ================= */
+  var activeCityId = 'phx';
+  var picker = document.getElementById('cityPicker');
+  CITIES.forEach(function(c){
+    var b = document.createElement('button');
+    b.className = 'city-pill'+(c.id===activeCityId?' active':'');
+    b.textContent = c.name;
+    b.setAttribute('data-city', c.id);
+    b.addEventListener('click', function(){
+      activeCityId = c.id;
+      Array.prototype.forEach.call(picker.children, function(el){ el.classList.toggle('active', el.getAttribute('data-city')===activeCityId); });
+      renderRain();
+    });
+    picker.appendChild(b);
+  });
+
+  var predictionBandPlugin = {
+    id:'predictionBand',
+    beforeDraw:function(chart){
+      var xScale = chart.scales.x, yScale = chart.scales.y;
+      var xStart = xScale.getPixelForValue(PRED_INDEX-1);
+      var xEnd = xScale.getPixelForValue(PRED_INDEX);
+      var ctx = chart.ctx;
+      ctx.save();
+      ctx.fillStyle = cssVar('--drought-soft');
+      ctx.globalAlpha = 0.55;
+      ctx.fillRect(xStart, yScale.top, xEnd-xStart, yScale.bottom-yScale.top);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = cssVar('--drought-strong');
+      ctx.font = "600 10.5px 'JetBrains Mono', monospace";
+      ctx.textAlign = 'center';
+      ctx.fillText('PROJECTED', (xStart+xEnd)/2, yScale.top+12);
+      ctx.restore();
+    }
+  };
+
+  var rainChart = null;
+  function renderRain(){
+    var city = CITIES.filter(function(c){ return c.id===activeCityId; })[0];
+    document.getElementById('rainChartTitle').textContent = city.name.toUpperCase()+' \u00b7 ANNUAL PRECIPITATION BY DECADE \u00b7 INCHES';
+
+    var baseline = city.v[0];
+    var current = city.v[7];
+    var predicted = city.v[8];
+    var band = +(predicted*0.08).toFixed(2);
+
+    var statsEl = document.getElementById('rainStats');
+    statsEl.innerHTML =
+      '<div class="cell"><div class="num">'+baseline.toFixed(1)+' in</div><div class="label">1950s baseline</div></div>'+
+      '<div class="cell"><div class="num">'+current.toFixed(1)+' in</div><div class="label">2020s observed</div></div>'+
+      '<div class="cell"><div class="num" style="color:var(--drought-strong)">'+predicted.toFixed(1)+' &plusmn; '+band.toFixed(1)+' in</div><div class="label">2030s projected</div></div>'+
+      '<div class="cell"><div class="num" style="color:var(--drought-strong)">'+(((predicted-baseline)/baseline)*100).toFixed(0)+'%</div><div class="label">change vs. 1950s, by 2030s</div></div>';
+
+    var dataMain = city.v.slice();
+    var dataHigh = new Array(9).fill(null);
+    var dataLow = new Array(9).fill(null);
+    dataHigh[7]=city.v[7]; dataHigh[8]=predicted+band;
+    dataLow[7]=city.v[7]; dataLow[8]=predicted-band;
+
+    var cfg = {
+      type:'line',
+      data:{
+        labels: DECADE_LABELS,
+        datasets:[
+          {
+            label: city.name+' precipitation',
+            data: dataMain,
+            borderColor: cssVar('--water-strong'),
+            backgroundColor: cssVar('--water-strong'),
+            pointBackgroundColor: cssVar('--water-strong'),
+            pointRadius: function(ctx){ return ctx.dataIndex===0 ? 5 : 3; },
+            pointHoverRadius:6,
+            borderWidth:2.5,
+            tension:0.25,
+            segment:{ borderDash: function(ctx){ return ctx.p1DataIndex===PRED_INDEX ? [6,4] : undefined; } }
+          },
+          {
+            label:'Uncertainty band', data: dataHigh, borderWidth:0, pointRadius:0,
+            backgroundColor: cssVar('--drought-soft'), fill:'+1'
+          },
+          {
+            label:'_low', data: dataLow, borderWidth:0, pointRadius:0, fill:false
+          }
+        ]
+      },
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        interaction:{ mode:'index', intersect:false },
+        scales:{
+          x:{ ticks:{ color: chartTextColor() }, grid:{ display:false } },
+          y:{ title:{ display:true, text:'Inches / year', color: chartTextColor() }, ticks:{ color: chartTextColor() }, grid:{ color: chartGridColor() } }
+        },
+        plugins:{
+          legend:{ display:false },
+          tooltip:{
+            filter:function(item){ return item.dataset.label.indexOf('_')!==0 && item.dataset.label!=='Uncertainty band'; },
+            callbacks:{ label:function(ctx){ return ctx.parsed.y.toFixed(2)+' in'; } }
+          }
+        }
+      },
+      plugins:[predictionBandPlugin]
+    };
+
+    if(rainChart){ rainChart.destroy(); }
+    rainChart = new Chart(document.getElementById('rainChart').getContext('2d'), cfg);
+
+    var t = document.getElementById('rainTable');
+    t.innerHTML = '<thead><tr>'+DECADE_LABELS.map(function(l){return '<th>'+l+'</th>';}).join('')+'</tr></thead>'+
+      '<tbody><tr>'+city.v.map(function(v,i){ return '<td>'+v.toFixed(2)+(i===8?'*':'')+'</td>'; }).join('')+'</tr></tbody>';
+  }
+  renderRain();
+
+  /* ================= MAP ================= */
+  var LON_MIN=-124.6, LON_MAX=-102.5, LAT_MIN=30.8, LAT_MAX=42.2;
+  var MAP_W=760, MAP_H=520, PAD=34;
+  function project(lon,lat){
+    var x = PAD + (lon-LON_MIN)/(LON_MAX-LON_MIN) * (MAP_W-2*PAD);
+    var y = PAD + (LAT_MAX-lat)/(LAT_MAX-LAT_MIN) * (MAP_H-2*PAD);
+    return [x,y];
+  }
+  function pathFor(points){
+    return points.map(function(p,i){
+      var xy = project(p[0], p[1]);
+      return (i===0?'M':'L')+xy[0].toFixed(1)+','+xy[1].toFixed(1);
+    }).join(' ')+' Z';
+  }
+
+  var svg = document.getElementById('swMap');
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs){
+    var e = document.createElementNS(NS, tag);
+    for(var k in attrs){ e.setAttribute(k, attrs[k]); }
+    return e;
+  }
+
+  svg.appendChild(el('title',{id:'mapTitle'})).textContent = 'Map of Southwest states with city precipitation markers';
+
+  var statesLayer = el('g',{});
+  Object.keys(STATE_SHAPES).forEach(function(code){
+    statesLayer.appendChild(el('path',{ d: pathFor(STATE_SHAPES[code]), class:'state-shape' }));
+  });
+  svg.appendChild(statesLayer);
+
+  var allValues = [];
+  CITIES.forEach(function(c){ c.v.forEach(function(v){ allValues.push(v); }); });
+  var vMin = Math.min.apply(null, allValues), vMax = Math.max.apply(null, allValues);
+  function radiusFor(v){
+    var s0=Math.sqrt(vMin), s1=Math.sqrt(vMax), s=Math.sqrt(v);
+    var t=(s-s0)/(s1-s0);
+    return 6 + t*17;
+  }
+  function ratioClass(ratio){
+    if(ratio<0.85) return 'ratio-verydry';
+    if(ratio<0.95) return 'ratio-dry';
+    if(ratio<1.03) return 'ratio-neutral';
+    if(ratio<1.15) return 'ratio-wet';
+    return 'ratio-verywet';
+  }
+
+  var cityMarkers = {};
+  CITIES.forEach(function(c){
+    var xy = project(c.lon, c.lat);
+    var g = el('g', { 'data-city': c.id });
+
+    var ring = el('circle', { class:'city-ring', cx:xy[0], cy:xy[1], r: radiusFor(c.v[0]) });
+    var fill = el('circle', { class:'city-fill', cx:xy[0], cy:xy[1], r: radiusFor(c.v[0]) });
+    var label = el('text', { class:'city-label', x:xy[0]+radiusFor(c.v[0])+5, y:xy[1]+3 });
+    label.textContent = c.name;
+
+    g.appendChild(ring); g.appendChild(fill); g.appendChild(label);
+    svg.appendChild(g);
+    cityMarkers[c.id] = { fill:fill, ring:ring, label:label };
+
+    var titleEl = el('title', {});
+    fill.appendChild(titleEl);
+  });
+
+  /* ================= SLIDER ================= */
+  var track = document.getElementById('sliderTrack');
+  var fillEl = document.getElementById('sliderFill');
+  var handle = document.getElementById('sliderHandle');
+  var ticksLayer = document.getElementById('ticksLayer');
+  var n = DECADES.length;
+
+  DECADES.forEach(function(d, i){
+    var pct = (i/(n-1))*100;
+    var tick = document.createElement('div');
+    tick.className = 'tick';
+    tick.style.left = pct+'%';
+    ticksLayer.appendChild(tick);
+
+    var lbl = document.createElement('div');
+    lbl.className = 'tick-label'+(i===PRED_INDEX?' predicted':'');
+    lbl.style.left = pct+'%';
+    lbl.textContent = DECADE_LABELS[i]+(i===PRED_INDEX?'*':'');
+    ticksLayer.appendChild(lbl);
+  });
+  var tickEls = ticksLayer.querySelectorAll('.tick');
+
+  var currentIndex = 0;
+
+  function pctForIndex(i){ return (i/(n-1))*100; }
+
+  function updateSlider(i, opts){
+    currentIndex = Math.max(0, Math.min(n-1, i));
+    var pct = pctForIndex(currentIndex);
+    handle.style.left = pct+'%';
+    fillEl.style.width = pct+'%';
+    handle.setAttribute('aria-valuenow', currentIndex);
+    handle.setAttribute('aria-valuetext', DECADE_LABELS[currentIndex]);
+    tickEls.forEach(function(t,idx){ t.classList.toggle('on', idx<=currentIndex); });
+    renderMapState();
+  }
+
+  function renderMapState(){
+    var readout = document.getElementById('decadeReadout');
+    var tag = document.getElementById('decadeTag');
+    readout.innerHTML = DECADE_LABELS[currentIndex]+' <span class="tag'+(currentIndex===PRED_INDEX?'':' hist')+'" id="decadeTag">'+(currentIndex===PRED_INDEX?'projected':'observed')+'</span>';
+
+    var rows = CITIES.map(function(c){
+      var baseline = c.v[0];
+      var val = c.v[currentIndex];
+      var ratio = val/baseline;
+      var cls = ratioClass(ratio);
+      var marker = cityMarkers[c.id];
+      marker.fill.setAttribute('r', radiusFor(val));
+      marker.fill.setAttribute('class', 'city-fill '+cls);
+      marker.fill.querySelector('title').textContent = c.name+': '+val.toFixed(2)+' in ('+(ratio>=1?'+':'')+(((ratio-1)*100).toFixed(0))+'% vs 1950s)';
+      return { c:c, val:val, ratio:ratio, cls:cls };
+    }).sort(function(a,b){ return a.ratio-b.ratio; });
+
+    var rowsEl = document.getElementById('cityRows');
+    rowsEl.innerHTML = rows.map(function(r){
+      var pctDelta = (r.ratio-1)*100;
+      var deltaCls = Math.abs(pctDelta)<1 ? 'zero' : (pctDelta<0?'neg':'pos');
+      var dotColor = 'var(--'+({'ratio-verydry':'drought-strong','ratio-dry':'drought','ratio-neutral':'neutral-mark','ratio-wet':'water','ratio-verywet':'water-strong'}[r.cls])+')';
+      return '<div class="city-row">'+
+        '<span class="dot" style="background:'+dotColor+'"></span>'+
+        '<span class="name">'+r.c.name+'</span>'+
+        '<span class="val">'+r.val.toFixed(1)+' in</span>'+
+        '<span class="delta '+deltaCls+'">'+(pctDelta>=0?'+':'')+pctDelta.toFixed(0)+'%</span>'+
+        '</div>';
+    }).join('');
+
+    var mapTable = document.getElementById('mapTable');
+    mapTable.innerHTML = '<thead><tr><th>City</th>'+DECADE_LABELS.map(function(l){return '<th>'+l+'</th>';}).join('')+'</tr></thead>'+
+      '<tbody>'+CITIES.map(function(c){ return '<tr><td>'+c.name+'</td>'+c.v.map(function(v,i){return '<td>'+v.toFixed(1)+(i===8?'*':'')+'</td>';}).join('')+'</tr>'; }).join('')+'</tbody>';
+  }
+
+  function indexFromClientX(clientX){
+    var rect = track.getBoundingClientRect();
+    var frac = (clientX-rect.left)/rect.width;
+    frac = Math.max(0, Math.min(1, frac));
+    return Math.round(frac*(n-1));
+  }
+
+  var dragging=false;
+  handle.addEventListener('pointerdown', function(e){
+    dragging=true; handle.setPointerCapture(e.pointerId);
+  });
+  handle.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    updateSlider(indexFromClientX(e.clientX));
+  });
+  handle.addEventListener('pointerup', function(e){ dragging=false; });
+  track.addEventListener('pointerdown', function(e){
+    if(e.target===handle) return;
+    updateSlider(indexFromClientX(e.clientX));
+  });
+  handle.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight' || e.key==='ArrowUp'){ updateSlider(currentIndex+1); e.preventDefault(); }
+    else if(e.key==='ArrowLeft' || e.key==='ArrowDown'){ updateSlider(currentIndex-1); e.preventDefault(); }
+    else if(e.key==='Home'){ updateSlider(0); e.preventDefault(); }
+    else if(e.key==='End'){ updateSlider(n-1); e.preventDefault(); }
+  });
+
+  updateSlider(0);
+
+  /* redraw charts if the OS-level color scheme flips while the page is open */
+  if(window.matchMedia){
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){
+      useChart.options.scales.x.ticks.color = chartTextColor();
+      useChart.options.scales.y.ticks.color = chartTextColor();
+      useChart.options.scales.x.grid.color = chartGridColor();
+      useChart.options.plugins.legend.labels.color = chartTextColor();
+      useChart.update();
+      renderRain();
+    });
+  }
+})();
+</script>
