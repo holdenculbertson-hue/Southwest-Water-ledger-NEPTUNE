@@ -14,6 +14,9 @@ I wpuld be most interested in desalination and then trying to educate people abo
 **2. Who can I reach, and what do they do now instead?**
 I can reach homeowners for the landcaping and appliances. I can educate people about native plant instead of having grass yards. I can also educate them to use modern appliances that use less water
 
+*Follow-up — which homeowners, and what do they do today?*
+They are probably just use to having grass and don't want this house to be any differnt. Plus since a lot of houses in the SW are cookie cutters there is a lot of green space for yards that shouldn't exist in the desert
+
 ## Dated changes to the plan
 <!-- Student's words and reasons. -->
 
