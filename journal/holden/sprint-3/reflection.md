@@ -32,6 +32,9 @@ if the polls shows a decreased awareness in landscaping I will pivot to landscap
 **5. Where will AI help, and what will I personally verify or learn to explain?**
 It will be able to pull statistics and data faster than I will be able to in addition to being able to process it faster than I can
 
+*Follow-up — how will I check one piece of AI-provided data or code?*
+I will have to compare it to similar data to see if it is an outlier
+
 ## Dated changes to the plan
 <!-- Student's words and reasons. -->
 
