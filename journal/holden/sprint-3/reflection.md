@@ -29,6 +29,9 @@ pivot
 *Follow-up — which result leads to which choice?*
 if the polls shows a decreased awareness in landscaping I will pivot to landscaping and vice versa. If it shows an decrease in awareness about efficent appliances, I will keep going with appliances and edicate people about it
 
+**5. Where will AI help, and what will I personally verify or learn to explain?**
+It will be able to pull statistics and data faster than I will be able to in addition to being able to process it faster than I can
+
 ## Dated changes to the plan
 <!-- Student's words and reasons. -->
 
