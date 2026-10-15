@@ -3,9 +3,21 @@
   "current_sprint": "sprint-3",
   "sprint_dates": "2026-10-15 to 2026-10-29",
   "journal_path": "journal/holden/sprint-3/reflection.md",
-  "ai_briefs": ["journal/holden/sprint-3/ai-brief-2026-10-15T1341.md"],
+  "ai_briefs": [
+    "https://github.com/holdenculbertson-hue/Southwest-Water-ledger/blob/f8bff97b0069d77fc322e2271ee8932e468494ff/journal/holden/sprint-3/ai-brief-2026-10-15T1341.md",
+    "https://github.com/holdenculbertson-hue/Southwest-Water-ledger/blob/813320d5c270f7e7fc56e4684b41bb15a1daab62/journal/holden/sprint-3/ai-brief-2026-10-15T1352.md"
+  ],
   "slack_channel": "26f-5000-jw-neptune",
   "partner": null,
-  "next_action": "Finish kickoff questions 1-6 in student's own words",
-  "access_gaps": ["Slack not connected", "no customer observations supplied", "no deployed URL"]
+  "next_action": "Write and run the UGA poll; post Tuesday/Thursday exit tickets in Slack; midpoint check ~Oct 22",
+  "access_gaps": [
+    "no deployed URL",
+    "no customer observations yet"
+  ],
+  "kickoff_completed": "2026-10-15",
+  "open_points": [
+    "Q4 cutoff for 'low' awareness and what to do if both are high (student chose to leave open)",
+    "Which homeowners specifically",
+    "Newer site version not in repo"
+  ]
 }

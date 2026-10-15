@@ -35,6 +35,9 @@ It will be able to pull statistics and data faster than I will be able to in add
 *Follow-up — how will I check one piece of AI-provided data or code?*
 I will have to compare it to similar data to see if it is an outlier
 
+**6. What will count as meaningful progress toward my longer-term goal?**
+creating an educational presenation directed towards people from the west about the problems, solutions, and timeline for water conservation in the SW
+
 ## Dated changes to the plan
 <!-- Student's words and reasons. -->
 
