@@ -11,6 +11,9 @@ I am still working on a concrete solution to help water conservation in the Sout
 *Follow-up — which direction for Oct 15–29, and what don't I know yet?*
 I wpuld be most interested in desalination and then trying to educate people about their landscaping and maybe also updating their appliances to be more efficent
 
+**2. Who can I reach, and what do they do now instead?**
+I can reach homeowners for the landcaping and appliances. I can educate people about native plant instead of having grass yards. I can also educate them to use modern appliances that use less water
+
 ## Dated changes to the plan
 <!-- Student's words and reasons. -->
 
