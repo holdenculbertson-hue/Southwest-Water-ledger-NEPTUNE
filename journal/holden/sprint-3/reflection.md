@@ -1,9 +1,12 @@
 # Holden · Sprint 3 learning journal
 Project: Southwest Water Ledger — https://github.com/holdenculbertson-hue/southwest-water-ledger | Dates: Sprint 3, Oct 15–29, 2026 (journal due Nov 3, before class)
-AI starting point: journal/holden/sprint-3/ai-brief-2026-10-15T1341.md (link pending commit), 2026-10-15, Claude Opus 5.5
+AI starting point: https://github.com/holdenculbertson-hue/Southwest-Water-ledger/blob/f8bff97b0069d77fc322e2271ee8932e468494ff/journal/holden/sprint-3/ai-brief-2026-10-15T1341.md (2026-10-15 13:41, Claude Opus 5.5); ai-brief-2026-10-15T1352.md (Slack added, link pending)
 
 ## Original goals and test thresholds
 <!-- Student's original words; preserved from kickoff (2026-10-15). -->
+
+**1. What decision or challenge am I addressing? What remains uncertain?**
+I am still working on a concrete solution to help water conservation in the SouthWest. So far I have making people more aware about their water usage in arid regions, decrease the use of traditional landscaping in the USA. Implement landscaping with native plant life.  Also working on desalination as a possible alternative to increase the water supply
 
 ## Dated changes to the plan
 <!-- Student's words and reasons. -->
