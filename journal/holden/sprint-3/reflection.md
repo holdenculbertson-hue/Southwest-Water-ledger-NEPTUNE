@@ -17,6 +17,9 @@ I can reach homeowners for the landcaping and appliances. I can educate people a
 *Follow-up — which homeowners, and what do they do today?*
 They are probably just use to having grass and don't want this house to be any differnt. Plus since a lot of houses in the SW are cookie cutters there is a lot of green space for yards that shouldn't exist in the desert
 
+**3. What is the smallest observable test I can run?**
+Maybe just running a pole to see if anyone is aware of this and what their thoughts are about this
+
 ## Dated changes to the plan
 <!-- Student's words and reasons. -->
 
