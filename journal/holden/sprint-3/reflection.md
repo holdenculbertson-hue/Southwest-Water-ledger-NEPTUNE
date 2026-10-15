@@ -26,6 +26,9 @@ Since I most likely wouldn;t be able to reach people in the SW in such a short t
 **4. What result would make me persist, pivot, or stop? (set before seeing results)**
 pivot
 
+*Follow-up — which result leads to which choice?*
+if the polls shows a decreased awareness in landscaping I will pivot to landscaping and vice versa. If it shows an decrease in awareness about efficent appliances, I will keep going with appliances and edicate people about it
+
 ## Dated changes to the plan
 <!-- Student's words and reasons. -->
 
