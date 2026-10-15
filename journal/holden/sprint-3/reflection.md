@@ -20,6 +20,9 @@ They are probably just use to having grass and don't want this house to be any d
 **3. What is the smallest observable test I can run?**
 Maybe just running a pole to see if anyone is aware of this and what their thoughts are about this
 
+*Follow-up — who, how many, and the one key question?*
+Since I most likely wouldn;t be able to reach people in the SW in such a short time i could just conduct it at school
+
 ## Dated changes to the plan
 <!-- Student's words and reasons. -->
 
