@@ -23,6 +23,9 @@ Maybe just running a pole to see if anyone is aware of this and what their thoug
 *Follow-up — who, how many, and the one key question?*
 Since I most likely wouldn;t be able to reach people in the SW in such a short time i could just conduct it at school
 
+**4. What result would make me persist, pivot, or stop? (set before seeing results)**
+pivot
+
 ## Dated changes to the plan
 <!-- Student's words and reasons. -->
 
