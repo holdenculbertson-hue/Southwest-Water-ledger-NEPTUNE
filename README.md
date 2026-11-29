@@ -1,19 +1,30 @@
-# Southwest Water Ledger
+# Southwest Water Watch
 
-A single-page site tracking water use and rainfall trends across the Southwestern United States (Arizona, California, Nevada, New Mexico, Utah, Colorado):
+**Live site:** https://claude.ai/artifact/K5VrdqXu6nKNkEC6TfHExV
 
-- Freshwater withdrawals by state and sector
-- A ten-year rainfall outlook by city
-- A drag-the-decade map comparing rainfall from the 1950s forward
+A single-page site on water conservation in the American Southwest (formerly "Southwest Water Ledger"). It covers:
 
-Water-use and decade-by-decade rainfall figures are illustrative estimates, not a live data feed — see the Methodology section on the page for details.
+- Reservoir levels (Lake Mead and Lake Powell)
+- Precipitation, drought, and soil moisture
+- A county water map and before/after satellite comparisons
+- How Athens, Georgia compares
+- What actually helps: efficient fixtures and appliances, with a savings calculator
+- Local rebates and help programs by city, plus a local help chat
+- What to plant instead of grass (native, water-wise landscaping)
+- El Niño outlook
+
+`index.html` in this repo is the same file as the published live site.
 
 ## Running locally
 
-This is a static, dependency-free HTML file. Open `index.html` directly in a browser, or serve it:
+This is a static HTML file. Open `index.html` in a browser, or serve it:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Then visit `http://localhost:8000`. The local help chat only works on the live site.
+
+## Learning journal
+
+Sprint journals and AI evidence briefs are in [`journal/holden/`](journal/holden/).
