@@ -2,7 +2,7 @@
 
 **Live site:** https://holdenculbertson-hue.github.io/Southwest-Water-ledger-NEPTUNE/#home
 
-**Promo video (46 sec):** [media/Southwest-Water-Watch-promo.mp4](media/Southwest-Water-Watch-promo.mp4): who the site is for, how to use it, and a look at the real site's satellite comparison. Animation and music were made with AI (Claude) from the site's own content.
+**Promo video (46 sec):** https://github.com/user-attachments/[media/Southwest-Water-Watch-promo.mp4](media/Southwest-Water-Watch-promo.mp4): who the site is for, how to use it, and a look at the real site's satellite comparison. Animation and music were made with AI (Claude) from the site's own content.
 
 A single-page site on water conservation in the American Southwest (formerly "Southwest Water Ledger"). It covers:
 
