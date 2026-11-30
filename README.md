@@ -1,6 +1,6 @@
 # Southwest Water Watch
 
-**Live site:** https://claude.ai/artifact/K5VrdqXu6nKNkEC6TfHExV
+**Live site:** https://holdenculbertson-hue.github.io/Southwest-Water-ledger-NEPTUNE/#home
 
 **Promo video (46 sec):** [media/Southwest-Water-Watch-promo.mp4](media/Southwest-Water-Watch-promo.mp4): who the site is for, how to use it, and a look at the real site's satellite comparison. Animation and music were made with AI (Claude) from the site's own content.
 
